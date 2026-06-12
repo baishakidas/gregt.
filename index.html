@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Wonderland - Magical Playroom</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cute Google Font for Kids -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for kids UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+        }
+        .kids-title {
+            font-family: 'Fredoka One', cursive;
+        }
+        /* Soft, magical pink themes as requested */
+        .theme-girl {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+        }
+        .theme-boy {
+            /* Pink background with a subtle playful sky-blue/purple tint at the edges */
+            background: linear-gradient(135deg, #ff9a9e 0%, #ffc0cb 50%, #e0c3fc 100%);
+        }
+        /* Bouncy Animations */
+        @keyframes bobbing {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-20px) translateX(10px); }
+        }
+        @keyframes wave-hand {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(25deg); }
+        }
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-bob {
+            animation: bobbing 4s ease-in-out infinite;
+        }
+        .animate-float {
+            animation: float-slow 6s ease-in-out infinite;
+        }
+        .animate-wave {
+            transform-origin: bottom right;
+            animation: wave-hand 2s ease-in-out infinite;
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2s ease-in-out infinite;
+        }
+        .card-flip {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="theme-girl min-h-screen flex flex-col justify-between transition-colors duration-1000 text-slate-800">
+
+    <!-- Ambient Sparkles in Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
+        <div class="absolute top-10 left-10 w-8 h-8 text-yellow-300 animate-float" style="animation-delay: 0s;"><i class="fa-solid fa-star text-3xl"></i></div>
+        <div class="absolute top-1/4 right-20 w-12 h-12 text-pink-300 animate-float" style="animation-delay: 2s;"><i class="fa-solid fa-heart text-4xl"></i></div>
+        <div class="absolute bottom-20 left-1/4 w-10 h-10 text-purple-300 animate-float" style="animation-delay: 4s;"><i class="fa-solid fa-wand-magic-sparkles text-3xl"></i></div>
+        <div class="absolute bottom-1/3 right-1/4 w-8 h-8 text-yellow-200 animate-float" style="animation-delay: 1s;"><i class="fa-solid fa-cloud text-3xl"></i></div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="w-full py-4 px-6 flex justify-between items-center z-10">
+        <div class="flex items-center space-x-3 bg-white/80 backdrop-blur-md px-5 py-2.5 rounded-full shadow-lg border border-pink-100">
+            <span class="text-3xl">🌈</span>
+            <span class="kids-title text-xl md:text-2xl text-pink-600 tracking-wide">Playful Wonderland</span>
+        </div>
+        <div id="userBadge" class="hidden flex items-center space-x-3 bg-white/90 px-4 py-2 rounded-full shadow-md border border-pink-200">
+            <span id="badgeAvatar" class="text-2xl">👧</span>
+            <span id="badgeName" class="font-bold text-pink-700">Lily</span>
+            <button onclick="logout()" class="text-xs bg-red-100 hover:bg-red-200 text-red-600 px-2 py-1 rounded-full transition-all">
+                <i class="fa-solid fa-sign-out-alt"></i> Exit
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow flex items-center justify-center px-4 py-6 z-10">
+        
+        <!-- 1. LOGIN SCREEN -->
+        <div id="loginScreen" class="w-full max-w-md bg-white/95 rounded-3xl p-8 shadow-2xl border-4 border-pink-300 text-center relative overflow-hidden transition-all duration-500 transform scale-100">
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-pink-100 rounded-full opacity-50"></div>
+            <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-purple-100 rounded-full opacity-50"></div>
+            
+            <div class="mb-6">
+                <div class="inline-block bg-pink-50 p-4 rounded-full mb-3 animate-pulse-soft">
+                    <span class="text-6xl">🎨</span>
+                </div>
+                <h1 class="kids-title text-3xl text-pink-600 mb-2">Welcome Little Friend!</h1>
+                <p class="text-slate-500 font-medium">Enter your details to start the magical games!</p>
+            </div>
+
+            <div class="space-y-5 text-left">
+                <div>
+                    <label class="block text-slate-600 font-bold mb-2 ml-1 text-sm"><i class="fa-solid fa-user text-pink-400 mr-1"></i> What is your name?</label>
+                    <input type="text" id="kidName" placeholder="Type your sweet name here..." 
+                           class="w-full px-5 py-4 rounded-2xl border-2 border-pink-200 focus:border-pink-500 outline-none text-lg font-semibold text-center text-slate-700 shadow-inner transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-slate-600 font-bold mb-2 ml-1 text-sm"><i class="fa-solid fa-venus-mars text-pink-400 mr-1"></i> Are you a Girl or a Boy?</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Girl Option -->
+                        <button type="button" onclick="selectGender('girl')" id="genderGirl" 
+                                class="flex flex-col items-center justify-center p-4 rounded-2xl border-3 border-slate-100 bg-slate-50 hover:bg-pink-50 hover:border-pink-300 transition-all transform hover:scale-105 group relative overflow-hidden">
+                            <span class="text-4xl mb-2 transition-transform group-hover:scale-125 duration-300">👧</span>
+                            <span class="font-bold text-slate-600 group-hover:text-pink-600">Girl</span>
+                            <div class="absolute top-1 right-1 text-pink-500 text-xs hidden" id="girlCheck"><i class="fa-solid fa-circle-check"></i></div>
+                        </button>
+                        <!-- Boy Option -->
+                        <button type="button" onclick="selectGender('boy')" id="genderBoy" 
+                                class="flex flex-col items-center justify-center p-4 rounded-2xl border-3 border-slate-100 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 transition-all transform hover:scale-105 group relative overflow-hidden">
+                            <span class="text-4xl mb-2 transition-transform group-hover:scale-125 duration-300">👦</span>
+                            <span class="font-bold text-slate-600 group-hover:text-sky-600">Boy</span>
+                            <div class="absolute top-1 right-1 text-sky-500 text-xs hidden" id="boyCheck"><i class="fa-solid fa-circle-check"></i></div>
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="handleLogin()" 
+                        class="w-full bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white font-bold text-xl py-4 rounded-2xl shadow-lg hover:shadow-pink-200 transition-all transform active:scale-95 flex items-center justify-center space-x-2">
+                    <span>Let's Play!</span> <i class="fa-solid fa-circle-play"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. GAME LOBBY -->
+        <div id="gameLobby" class="hidden w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Character Speech & Interaction Panel (Left) -->
+            <div class="lg:col-span-4 flex flex-col items-center text-center space-y-4">
+                <div class="bg-white/95 border-3 border-pink-300 rounded-3xl p-5 shadow-xl relative w-full">
+                    <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-white border-b-3 border-r-3 border-pink-300 rotate-45"></div>
+                    <p id="characterSpeech" class="text-lg font-bold text-slate-700 leading-relaxed">
+                        Hi there! I'm so excited to play games with you today! Choose a puzzle below! 🎈
+                    </p>
+                </div>
+                
+                <!-- SVG Companion Character (Girl / Boy dynamically rendered) -->
+                <div id="companionContainer" class="w-64 h-64 animate-bob cursor-pointer" onclick="pokeCharacter()">
+                    <!-- SVG gets injected here -->
+                </div>
+                <div class="text-xs bg-pink-100 text-pink-600 px-3 py-1 rounded-full font-bold">
+                    💡 Click me to hear me talk!
+                </div>
+            </div>
+
+            <!-- Games Grid (Right) -->
+            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                <!-- Game 1: Star Matcher -->
+                <div class="bg-white/90 hover:bg-white border-4 border-yellow-300 rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2 cursor-pointer flex flex-col justify-between"
+                     onclick="startStarGame()">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-5xl bg-yellow-100 p-3 rounded-2xl">⭐</span>
+                            <span class="bg-yellow-100 text-yellow-700 text-xs px-3 py-1 rounded-full font-bold">Ages 5+</span>
+                        </div>
+                        <h3 class="kids-title text-2xl text-slate-800 mb-2">Star Matcher</h3>
+                        <p class="text-slate-600 text-sm">Match the sparkling colored stars to their magic targets!</p>
+                    </div>
+                    <button class="mt-6 bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold py-3 rounded-xl transition-all flex items-center justify-center space-x-2">
+                        <span>Play Now</span> <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+
+                <!-- Game 2: Emoji Memory -->
+                <div class="bg-white/90 hover:bg-white border-4 border-pink-300 rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2 cursor-pointer flex flex-col justify-between"
+                     onclick="startMemoryGame()">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-5xl bg-pink-100 p-3 rounded-2xl">🦁</span>
+                            <span class="bg-pink-100 text-pink-700 text-xs px-3 py-1 rounded-full font-bold">Ages 5+</span>
+                        </div>
+                        <h3 class="kids-title text-2xl text-slate-800 mb-2">Emoji Matching</h3>
+                        <p class="text-slate-600 text-sm">Flip cards to match identical cute animal and toy emojis!</p>
+                    </div>
+                    <button class="mt-6 bg-pink-400 hover:bg-pink-500 text-white font-bold py-3 rounded-xl transition-all flex items-center justify-center space-x-2">
+                        <span>Play Now</span> <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+
+                <!-- Game 3: Pop the Bubbles -->
+                <div class="bg-white/90 hover:bg-white border-4 border-sky-300 rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2 cursor-pointer md:col-span-2 flex flex-col md:flex-row items-center justify-between gap-6"
+                     onclick="startBubbleGame()">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-5xl bg-sky-100 p-4 rounded-2xl">🧼</span>
+                        <div>
+                            <h3 class="kids-title text-2xl text-slate-800 mb-1">Magic Bubble Pop</h3>
+                            <p class="text-slate-600 text-sm max-w-md">Listen to the color I say, and pop those bubbles! Enhances coordination and colors.</p>
+                        </div>
+                    </div>
+                    <button class="w-full md:w-auto px-8 bg-sky-400 hover:bg-sky-500 text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center space-x-2">
+                        <span>Pop Bubbles</span> <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. GAME 1 CONTAINER: STAR MATCHER -->
+        <div id="starGame" class="hidden w-full max-w-4xl bg-white/95 rounded-3xl p-6 md:p-8 shadow-2xl border-4 border-yellow-300 relative">
+            <button onclick="backToLobby()" class="absolute top-4 left-4 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center space-x-1">
+                <i class="fa-solid fa-chevron-left"></i> <span>Back to Lobby</span>
+            </button>
+            <div class="text-center mb-6 pt-6">
+                <h2 class="kids-title text-3xl text-yellow-500">Star Matcher ⭐</h2>
+                <p class="text-slate-600">Tap a colored star, then tap the box of the matching color!</p>
+            </div>
+
+            <!-- Drag & Drop / Click Match Area -->
+            <div class="grid grid-cols-2 gap-8 items-center justify-center min-h-[300px]">
+                <!-- Left: Source Stars -->
+                <div class="flex flex-col items-center space-y-6" id="sourceStars">
+                    <!-- Dynamic Stars go here -->
+                </div>
+                
+                <!-- Right: Match Slots -->
+                <div class="flex flex-col items-center space-y-6" id="targetStars">
+                    <!-- Dynamic Targets go here -->
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-center">
+                <button onclick="resetStarGame()" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold px-6 py-3 rounded-xl transition-all shadow-md">
+                    <i class="fa-solid fa-rotate-right"></i> Play Again
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. GAME 2 CONTAINER: EMOJI MEMORY -->
+        <div id="memoryGame" class="hidden w-full max-w-3xl bg-white/95 rounded-3xl p-6 shadow-2xl border-4 border-pink-300 relative">
+            <button onclick="backToLobby()" class="absolute top-4 left-4 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center space-x-1">
+                <i class="fa-solid fa-chevron-left"></i> <span>Back to Lobby</span>
+            </button>
+            
+            <div class="text-center mb-6 pt-6 flex justify-between items-center px-4">
+                <h2 class="kids-title text-2xl md:text-3xl text-pink-500">Emoji Matcher 🦁</h2>
+                <div class="bg-pink-100 text-pink-700 px-4 py-1.5 rounded-full font-bold text-sm">
+                    Score: <span id="memoryScore">0</span> / 6
+                </div>
+            </div>
+
+            <!-- Memory Grid (4x3) -->
+            <div class="grid grid-cols-4 gap-3 md:gap-4 max-w-xl mx-auto" id="memoryGrid">
+                <!-- Cards will be dynamically injected here -->
+            </div>
+
+            <div class="mt-6 flex justify-center">
+                <button onclick="resetMemoryGame()" class="bg-pink-400 hover:bg-pink-500 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md">
+                    <i class="fa-solid fa-rotate-right"></i> Restart Game
+                </button>
+            </div>
+        </div>
+
+        <!-- 5. GAME 3 CONTAINER: BUBBLE POP -->
+        <div id="bubbleGame" class="hidden w-full max-w-4xl bg-white/95 rounded-3xl p-6 shadow-2xl border-4 border-sky-300 relative h-[550px] overflow-hidden flex flex-col justify-between">
+            <div class="z-10 flex justify-between items-center bg-white/80 p-3 rounded-2xl border border-sky-100">
+                <button onclick="backToLobby()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-4 py-2 rounded-xl text-sm transition-all flex items-center space-x-1">
+                    <i class="fa-solid fa-chevron-left"></i> <span>Back</span>
+                </button>
+                <div class="text-center">
+                    <p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Pop all the...</p>
+                    <h2 id="targetBubbleColorText" class="kids-title text-2xl text-sky-500">Loading...</h2>
+                </div>
+                <div class="bg-sky-100 text-sky-700 px-4 py-1.5 rounded-full font-bold text-sm">
+                    Score: <span id="bubbleScore">0</span>
+                </div>
+            </div>
+
+            <!-- Canvas/Area where bubbles float -->
+            <div id="bubblePlayfield" class="flex-grow relative overflow-hidden w-full h-full cursor-pointer bg-gradient-to-b from-sky-50 to-white rounded-2xl mt-4 border border-sky-50">
+                <!-- Floating bubbles will be created dynamically here -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full text-center py-4 text-xs font-semibold text-slate-500 z-10 bg-white/40 backdrop-blur-sm">
+        Made with 💖 for sweet kids everywhere!
+    </footer>
+
+    <!-- SUCCESS BANNER / MODAL (No Alert Guardrail) -->
+    <div id="successModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center hidden z-50 transition-all duration-300">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 border-8 border-pink-300 text-center transform scale-90 transition-transform duration-300" id="modalContent">
+            <span class="text-7xl block mb-4 animate-bounce">🏆</span>
+            <h2 class="kids-title text-3xl text-pink-600 mb-2" id="modalTitle">Awesome Job!</h2>
+            <p class="text-slate-600 text-lg mb-6 font-semibold" id="modalMessage">You solved the puzzle!</p>
+            <button onclick="closeSuccessModal()" class="w-full bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white font-bold text-lg py-4 rounded-2xl shadow-md transition-all transform active:scale-95">
+                Play More Games! 🌈
+            </button>
+        </div>
+    </div>
+
+    <!-- AUDIO SYNTHESIS & SPEECH LOGIC -->
+    <script>
+        // Web Audio Context for synthesized sound effects (No external asset dependency)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            // Check if audio context is suspended
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'click') {
+                // Playful short pop
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+            } 
+            else if (type === 'pop') {
+                // Bubble pop sound
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            }
+            else if (type === 'match') {
+                // Happy high chime
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16); // G5
+                osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.24); // C6
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.55);
+            }
+            else if (type === 'success') {
+                // Uplifting fanfare
+                const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+                notes.forEach((freq, i) => {
+                    const noteOsc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+                    noteOsc.connect(noteGain);
+                    noteGain.connect(audioCtx.destination);
+                    noteOsc.frequency.setValueAtTime(freq, audioCtx.currentTime + (i * 0.1));
+                    noteGain.gain.setValueAtTime(0.15, audioCtx.currentTime + (i * 0.1));
+                    noteGain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
+                    noteOsc.start(audioCtx.currentTime + (i * 0.1));
+                    noteOsc.stop(audioCtx.currentTime + 0.7);
+                });
+            }
+            else if (type === 'fail') {
+                // Low soft sound
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            }
+        }
+
+        // Voice Narrator Speech
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any pending speech
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Adjust tone to sound friendly, energetic and kid-like
+                utterance.pitch = 1.3; 
+                utterance.rate = 0.95;
+
+                // Try to find a friendly female/kid voice if possible
+                const voices = window.speechSynthesis.getVoices();
+                const perfectVoice = voices.find(v => v.name.includes('Google US English') || v.name.includes('Zira') || v.name.includes('Samantha') || v.lang.startsWith('en'));
+                if (perfectVoice) {
+                    utterance.voice = perfectVoice;
+                }
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+    </script>
+
+    <!-- MAIN GAME ENGINE & LOGIN LOGIC -->
+    <script>
+        // Game State Variables
+        let currentUser = {
+            name: '',
+            gender: 'girl'
+        };
+        
+        // Custom characters (beautiful responsive inline SVG graphics to keep the game completely independent of external images)
+        const girlSVG = `
+        <svg viewBox="0 0 200 200" class="w-full h-full">
+            <!-- Shadow -->
+            <ellipse cx="100" cy="180" rx="45" ry="10" fill="#000" opacity="0.1" />
+            <!-- Feet -->
+            <circle cx="85" cy="175" r="12" fill="#ff758c" />
+            <circle cx="115" cy="175" r="12" fill="#ff758c" />
+            <!-- Legs -->
+            <rect x="80" y="150" width="10" height="25" fill="#fcd34d" rx="4"/>
+            <rect x="110" y="150" width="10" height="25" fill="#fcd34d" rx="4"/>
+            <!-- Cute Dress -->
+            <path d="M70 150 L130 150 L120 100 L80 100 Z" fill="#ff758c" stroke="#f43f5e" stroke-width="3"/>
+            <circle cx="100" cy="120" r="6" fill="#fff" />
+            <circle cx="100" cy="138" r="6" fill="#fff" />
+            <!-- Hands -->
+            <rect x="58" y="105" width="10" height="35" fill="#fcd34d" rx="5" transform="rotate(15, 58, 105)" />
+            <!-- Waving Hand -->
+            <rect x="132" y="105" width="10" height="35" fill="#fcd34d" rx="5" class="animate-wave" />
+            <!-- Head & Neck -->
+            <rect x="94" y="90" width="12" height="15" fill="#fcd34d" />
+            <circle cx="100" cy="70" r="35" fill="#fcd34d" />
+            <!-- Blushing cheeks -->
+            <circle cx="78" cy="78" r="7" fill="#f43f5e" opacity="0.4" />
+            <circle cx="122" cy="78" r="7" fill="#f43f5e" opacity="0.4" />
+            <!-- Eyes -->
+            <circle cx="85" cy="68" r="5" fill="#1e293b" />
+            <circle cx="115" cy="68" r="5" fill="#1e293b" />
+            <circle cx="83" cy="66" r="2" fill="#fff" />
+            <circle cx="113" cy="66" r="2" fill="#fff" />
+            <!-- Cute Smile -->
+            <path d="M 90 80 Q 100 92 110 80" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+            <!-- Hair (Cute pig tails with bows) -->
+            <circle cx="65" cy="50" r="18" fill="#7c2d12" />
+            <circle cx="135" cy="50" r="18" fill="#7c2d12" />
+            <path d="M 60 70 A 40 40 0 0 1 140 70" fill="#7c2d12" />
+            <circle cx="68" cy="52" r="5" fill="#ff758c" />
+            <circle cx="132" cy="52" r="5" fill="#ff758c" />
+        </svg>`;
+
+        const boySVG = `
+        <svg viewBox="0 0 200 200" class="w-full h-full">
+            <!-- Shadow -->
+            <ellipse cx="100" cy="180" rx="45" ry="10" fill="#000" opacity="0.1" />
+            <!-- Feet -->
+            <circle cx="85" cy="175" r="12" fill="#3b82f6" />
+            <circle cx="115" cy="175" r="12" fill="#3b82f6" />
+            <!-- Legs -->
+            <rect x="80" y="150" width="11" height="25" fill="#fcd34d" rx="4"/>
+            <rect x="109" y="150" width="11" height="25" fill="#fcd34d" rx="4"/>
+            <!-- Playful Shorts & Shirt -->
+            <path d="M72 150 L128 150 L122 100 L78 100 Z" fill="#60a5fa" stroke="#2563eb" stroke-width="3"/>
+            <rect x="78" y="132" width="44" height="15" fill="#1d4ed8" />
+            <!-- Hands -->
+            <rect x="58" y="105" width="10" height="35" fill="#fcd34d" rx="5" transform="rotate(15, 58, 105)" />
+            <!-- Waving Hand -->
+            <rect x="132" y="105" width="10" height="35" fill="#fcd34d" rx="5" class="animate-wave" />
+            <!-- Head & Neck -->
+            <rect x="94" y="90" width="12" height="15" fill="#fcd34d" />
+            <circle cx="100" cy="70" r="35" fill="#fcd34d" />
+            <!-- Blushing cheeks -->
+            <circle cx="78" cy="78" r="6" fill="#f43f5e" opacity="0.3" />
+            <circle cx="122" cy="78" r="6" fill="#f43f5e" opacity="0.3" />
+            <!-- Eyes -->
+            <circle cx="85" cy="68" r="5" fill="#1e293b" />
+            <circle cx="115" cy="68" r="5" fill="#1e293b" />
+            <circle cx="83" cy="66" r="2" fill="#fff" />
+            <circle cx="113" cy="66" r="2" fill="#fff" />
+            <!-- Cute Smile -->
+            <path d="M 91 80 Q 100 90 109 80" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+            <!-- Hair & Cute Cap -->
+            <path d="M 68 54 A 35 35 0 0 1 132 54" fill="#7c2d12" />
+            <path d="M 63 56 Q 100 24 137 56" fill="#f59e0b" />
+            <ellipse cx="142" cy="55" rx="14" ry="5" fill="#f59e0b" transform="rotate(-10, 142, 55)" />
+        </svg>`;
+
+        // Character poke dialogue triggers
+        const characterPhrasesGirl = [
+            "Hi sweetie! You're doing amazing! ✨",
+            "Let's play another colorful game!",
+            "I love learning new things with you! 🌸",
+            "You are a super smart star!",
+            "Which game is your favorite?"
+        ];
+
+        const characterPhrasesBoy = [
+            "Hey buddy! You got this! 🚀",
+            "Let's explore some awesome puzzles!",
+            "You are doing a fantastic job!",
+            "Let's win all the stars today!",
+            "Wow, you are so fast!"
+        ];
+
+        function pokeCharacter() {
+            playSound('click');
+            const phrases = currentUser.gender === 'girl' ? characterPhrasesGirl : characterPhrasesBoy;
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            document.getElementById('characterSpeech').innerText = randomPhrase;
+            speak(randomPhrase);
+        }
+
+        // Selector handler for login screen
+        function selectGender(gender) {
+            playSound('click');
+            currentUser.gender = gender;
+            
+            // Adjust styles
+            if (gender === 'girl') {
+                document.getElementById('genderGirl').classList.add('border-pink-500', 'bg-pink-50');
+                document.getElementById('genderBoy').classList.remove('border-sky-500', 'bg-sky-50');
+                document.getElementById('girlCheck').classList.remove('hidden');
+                document.getElementById('boyCheck').classList.add('hidden');
+            } else {
+                document.getElementById('genderBoy').classList.add('border-sky-500', 'bg-sky-50');
+                document.getElementById('genderGirl').classList.remove('border-pink-500', 'bg-pink-50');
+                document.getElementById('boyCheck').classList.remove('hidden');
+                document.getElementById('girlCheck').classList.add('hidden');
+            }
+        }
+
+        // Login Submit
+        function handleLogin() {
+            const nameInput = document.getElementById('kidName').value.trim();
+            if (!nameInput) {
+                playSound('fail');
+                document.getElementById('characterSpeech').innerText = "Oops! Please type your beautiful name first!";
+                speak("Please type your beautiful name first!");
+                return;
+            }
+
+            currentUser.name = nameInput;
+            playSound('success');
+
+            // Apply specific pink themes based on gender (both are beautiful shades of Pink as requested)
+            if (currentUser.gender === 'girl') {
+                document.body.className = "theme-girl min-h-screen flex flex-col justify-between transition-all duration-1000 text-slate-800";
+                document.getElementById('badgeAvatar').innerText = '👧';
+                document.getElementById('companionContainer').innerHTML = girlSVG;
+            } else {
+                document.body.className = "theme-boy min-h-screen flex flex-col justify-between transition-all duration-1000 text-slate-800";
+                document.getElementById('badgeAvatar').innerText = '👦';
+                document.getElementById('companionContainer').innerHTML = boySVG;
+            }
+
+            // Set up badge
+            document.getElementById('badgeName').innerText = currentUser.name;
+            document.getElementById('userBadge').classList.remove('hidden');
+
+            // Swap Screens
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('gameLobby').classList.remove('hidden');
+
+            // Say Welcome out loud
+            const welcomeText = `Hi ${currentUser.name}! Welcome to the magical playground. Let's play some fun games!`;
+            document.getElementById('characterSpeech').innerText = welcomeText;
+            setTimeout(() => {
+                speak(welcomeText);
+            }, 500);
+        }
+
+        function logout() {
+            playSound('click');
+            document.getElementById('userBadge').classList.add('hidden');
+            document.getElementById('gameLobby').classList.add('hidden');
+            document.getElementById('starGame').classList.add('hidden');
+            document.getElementById('memoryGame').classList.add('hidden');
+            document.getElementById('bubbleGame').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('kidName').value = '';
+        }
+
+        function backToLobby() {
+            playSound('click');
+            document.getElementById('starGame').classList.add('hidden');
+            document.getElementById('memoryGame').classList.add('hidden');
+            document.getElementById('bubbleGame').classList.add('hidden');
+            document.getElementById('gameLobby').classList.remove('hidden');
+            // Clear current game loops if any
+            clearBubbleInterval();
+        }
+
+        // Success Popups
+        function showCelebration(title, message) {
+            playSound('success');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('successModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('modalContent').classList.remove('scale-90');
+                document.getElementById('modalContent').classList.add('scale-100');
+            }, 10);
+            speak(`${title}. ${message}`);
+        }
+
+        function closeSuccessModal() {
+            playSound('click');
+            document.getElementById('modalContent').classList.add('scale-90');
+            document.getElementById('modalContent').classList.remove('scale-100');
+            setTimeout(() => {
+                document.getElementById('successModal').classList.add('hidden');
+                backToLobby();
+            }, 150);
+        }
+    </script>
+
+    <!-- GAME 1 CODE: STAR MATCHER -->
+    <script>
+        const starColors = [
+            { name: 'Red', hex: '#ef4444', emoji: '❤️' },
+            { name: 'Yellow', hex: '#eab308', emoji: '💛' },
+            { name: 'Blue', hex: '#3b82f6', emoji: '💙' },
+            { name: 'Green', hex: '#22c55e', emoji: '💚' }
+        ];
+
+        let selectedStar = null;
+
+        function startStarGame() {
+            playSound('click');
+            document.getElementById('gameLobby').classList.add('hidden');
+            document.getElementById('starGame').classList.remove('hidden');
+            resetStarGame();
+            speak("Tap a bright star, then tap the box that matches its color!");
+        }
+
+        function resetStarGame() {
+            selectedStar = null;
+            
+            // Shuffle colors for left side
+            const leftColors = [...starColors].sort(() => Math.random() - 0.5);
+            // Shuffle colors for right side
+            const rightColors = [...starColors].sort(() => Math.random() - 0.5);
+
+            const sourceStars = document.getElementById('sourceStars');
+            const targetStars = document.getElementById('targetStars');
+
+            sourceStars.innerHTML = '';
+            targetStars.innerHTML = '';
+
+            leftColors.forEach(color => {
+                const btn = document.createElement('button');
+                btn.className = `flex items-center space-x-3 bg-white hover:bg-slate-50 border-3 border-slate-200 hover:border-yellow-400 p-4 rounded-2xl w-full max-w-[200px] shadow-sm transform hover:scale-105 transition-all text-left`;
+                btn.id = `star-${color.name}`;
+                btn.onclick = () => selectSourceStar(color.name);
+                btn.innerHTML = `
+                    <span class="text-4xl" style="color: ${color.hex}">★</span>
+                    <span class="font-bold text-slate-700">${color.name}</span>
+                `;
+                sourceStars.appendChild(btn);
+            });
+
+            rightColors.forEach(color => {
+                const slot = document.createElement('button');
+                slot.className = `flex items-center justify-center border-4 border-dashed border-slate-300 bg-slate-50 p-4 rounded-2xl w-full max-w-[200px] h-[64px] shadow-inner font-bold text-slate-400 transition-all text-center`;
+                slot.id = `slot-${color.name}`;
+                slot.onclick = () => selectTargetSlot(color.name);
+                slot.innerHTML = `Put ${color.name} Here`;
+                targetStars.appendChild(slot);
+            });
+        }
+
+        function selectSourceStar(colorName) {
+            playSound('click');
+            // Reset previous selection borders
+            starColors.forEach(c => {
+                const el = document.getElementById(`star-${c.name}`);
+                if (el) el.classList.remove('border-yellow-400', 'ring-4', 'ring-yellow-200');
+            });
+
+            selectedStar = colorName;
+            const selectedElement = document.getElementById(`star-${colorName}`);
+            selectedElement.classList.add('border-yellow-400', 'ring-4', 'ring-yellow-200');
+            speak(`You picked the ${colorName} star!`);
+        }
+
+        function selectTargetSlot(colorName) {
+            if (!selectedStar) {
+                playSound('fail');
+                speak("Please select a colored star first!");
+                return;
+            }
+
+            if (selectedStar === colorName) {
+                // MATCH SUCCESS
+                playSound('match');
+                speak(`Fantastic! ${colorName} matched!`);
+
+                const sourceBtn = document.getElementById(`star-${colorName}`);
+                const targetSlot = document.getElementById(`slot-${colorName}`);
+
+                // Update styling to lock-in match
+                sourceBtn.disabled = true;
+                sourceBtn.className = "flex items-center space-x-3 bg-green-50 border-3 border-green-400 p-4 rounded-2xl w-full max-w-[200px] opacity-60";
+                
+                const matchedColorObj = starColors.find(c => c.name === colorName);
+                targetSlot.disabled = true;
+                targetSlot.className = "flex items-center justify-center bg-green-500 text-white font-bold p-4 rounded-2xl w-full max-w-[200px] h-[64px] border-none shadow-md";
+                targetSlot.innerHTML = `${matchedColorObj.emoji} Correct!`;
+
+                selectedStar = null;
+
+                // Check for Win
+                checkStarGameWin();
+            } else {
+                // MISMATCH
+                playSound('fail');
+                speak(`Oh, that is not the ${selectedStar} box. Try again!`);
+                
+                // Clear selection
+                const prevSel = document.getElementById(`star-${selectedStar}`);
+                if (prevSel) prevSel.classList.remove('border-yellow-400', 'ring-4', 'ring-yellow-200');
+                selectedStar = null;
+            }
+        }
+
+        function checkStarGameWin() {
+            const unmatched = Array.from(document.querySelectorAll('#sourceStars button')).filter(btn => !btn.disabled);
+            if (unmatched.length === 0) {
+                setTimeout(() => {
+                    showCelebration("Star Matcher Master!", "Superb job! You connected all the shining stars correctly!");
+                }, 800);
+            }
+        }
+    </script>
+
+    <!-- GAME 2 CODE: EMOJI MEMORY -->
+    <script>
+        // Fun emojis that kids above 5 easily recognize
+        const emojiPool = ['🐶', '🐱', '🦁', '🦊', '🐸', '🐼', '🦄', '🐯'];
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchesFound = 0;
+
+        function startMemoryGame() {
+            playSound('click');
+            document.getElementById('gameLobby').classList.add('hidden');
+            document.getElementById('memoryGame').classList.remove('hidden');
+            resetMemoryGame();
+            speak("Let's play Memory Match! Find two of the same emojis!");
+        }
+
+        function resetMemoryGame() {
+            flippedCards = [];
+            matchesFound = 0;
+            document.getElementById('memoryScore').innerText = '0';
+            
+            // Select 6 random emojis from the pool
+            const selectedEmojis = [...emojiPool].sort(() => Math.random() - 0.5).slice(0, 6);
+            // Double them to create pairs
+            const doubled = [...selectedEmojis, ...selectedEmojis];
+            // Shuffle
+            doubled.sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+
+            doubled.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = "card-flip w-full aspect-square cursor-pointer";
+                card.dataset.index = index;
+                card.dataset.emoji = emoji;
+                card.onclick = () => flipCard(card);
+
+                card.innerHTML = `
+                    <div class="card-inner w-full h-full relative rounded-2xl shadow-md border-3 border-pink-200">
+                        <!-- Front (Hidden Face) -->
+                        <div class="card-front w-full h-full absolute inset-0 bg-gradient-to-br from-pink-400 to-rose-300 flex items-center justify-center rounded-xl text-3xl text-white font-bold">
+                            🌟
+                        </div>
+                        <!-- Back (Showing Emoji) -->
+                        <div class="card-back w-full h-full absolute inset-0 bg-white flex items-center justify-center rounded-xl text-4xl">
+                            ${emoji}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(cardElement) {
+            // Guard conditions
+            if (flippedCards.length >= 2) return;
+            const inner = cardElement.querySelector('.card-inner');
+            if (inner.classList.contains('card-flipped')) return;
+
+            playSound('click');
+            
+            // Flip Animation
+            inner.classList.add('card-flipped');
+            flippedCards.push(cardElement);
+
+            if (flippedCards.length === 2) {
+                const emoji1 = flippedCards[0].dataset.emoji;
+                const emoji2 = flippedCards[1].dataset.emoji;
+
+                if (emoji1 === emoji2) {
+                    // Match!
+                    matchesFound++;
+                    document.getElementById('memoryScore').innerText = matchesFound;
+                    playSound('match');
+                    
+                    // Mark matched
+                    flippedCards = [];
+
+                    if (matchesFound === 6) {
+                        setTimeout(() => {
+                            showCelebration("Outstanding Matcher!", "You matched all the cute animals!");
+                        }, 800);
+                    }
+                } else {
+                    // No match, flip back shortly
+                    setTimeout(() => {
+                        playSound('click');
+                        flippedCards[0].querySelector('.card-inner').classList.remove('card-flipped');
+                        flippedCards[1].querySelector('.card-inner').classList.remove('card-flipped');
+                        flippedCards = [];
+                    }, 1200);
+                }
+            }
+        }
+    </script>
+
+    <!-- GAME 3 CODE: BUBBLE POP -->
+    <script>
+        const bubbleColors = [
+            { name: 'Red', tailwind: 'bg-red-400 border-red-500 shadow-red-200', speechColor: 'red' },
+            { name: 'Yellow', tailwind: 'bg-yellow-400 border-yellow-500 shadow-yellow-200', speechColor: 'yellow' },
+            { name: 'Blue', tailwind: 'bg-blue-400 border-blue-500 shadow-blue-200', speechColor: 'blue' },
+            { name: 'Green', tailwind: 'bg-green-400 border-green-500 shadow-green-200', speechColor: 'green' }
+        ];
+
+        let targetBubbleColor = null;
+        let bubbleScore = 0;
+        let bubbleSpawnTimer = null;
+        let bubbleMovementTimer = null;
+        let bubbleGameActive = false;
+
+        function startBubbleGame() {
+            playSound('click');
+            document.getElementById('gameLobby').classList.add('hidden');
+            document.getElementById('bubbleGame').classList.remove('hidden');
+            bubbleGameActive = true;
+            bubbleScore = 0;
+            document.getElementById('bubbleScore').innerText = '0';
+            document.getElementById('bubblePlayfield').innerHTML = '';
+            
+            selectNewTargetColor();
+            
+            // Spawn a new bubble every 1.5 seconds
+            bubbleSpawnTimer = setInterval(spawnBubble, 1200);
+            
+            // Frame update for movement
+            bubbleMovementTimer = setInterval(updateBubbles, 30);
+        }
+
+        function selectNewTargetColor() {
+            if (!bubbleGameActive) return;
+            const chosen = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+            targetBubbleColor = chosen;
+            const textEl = document.getElementById('targetBubbleColorText');
+            textEl.innerText = `${chosen.name} Bubbles!`;
+            textEl.className = `kids-title text-3xl font-extrabold tracking-wider animate-pulse-soft text-${chosen.name.toLowerCase()}-500`;
+            
+            speak(`Pop the ${chosen.name} bubbles!`);
+        }
+
+        function spawnBubble() {
+            if (!bubbleGameActive) return;
+            const playfield = document.getElementById('bubblePlayfield');
+            const colorObj = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+            
+            const size = Math.floor(Math.random() * 40) + 60; // 60px to 100px diameter
+            const bubble = document.createElement('div');
+            
+            bubble.className = `absolute rounded-full border-3 ${colorObj.tailwind} shadow-lg flex items-center justify-center transition-transform hover:scale-105 duration-200 select-none`;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            
+            // Random horizontal positioning
+            const maxX = playfield.offsetWidth - size - 10;
+            bubble.style.left = `${Math.max(10, Math.floor(Math.random() * maxX))}px`;
+            bubble.style.bottom = `-100px`; // Start off-screen at bottom
+            
+            bubble.dataset.colorName = colorObj.name;
+            bubble.dataset.speed = (Math.random() * 1.5 + 1.2).toFixed(2); // Speed modifier
+            
+            // Add internal water reflection shimmer SVG for super realistic glassy bubble effect
+            bubble.innerHTML = `
+                <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full opacity-60">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="white" stroke-width="2"/>
+                    <ellipse cx="35" cy="30" rx="8" ry="12" fill="white" opacity="0.8" transform="rotate(-30 35 30)" />
+                    <circle cx="70" cy="70" r="4" fill="white" opacity="0.6"/>
+                </svg>
+            `;
+
+            // Touch & Click pop triggers
+            const popHandler = (e) => {
+                e.preventDefault();
+                popBubble(bubble);
+            };
+            bubble.addEventListener('mousedown', popHandler);
+            bubble.addEventListener('touchstart', popHandler);
+
+            playfield.appendChild(bubble);
+        }
+
+        function updateBubbles() {
+            if (!bubbleGameActive) return;
+            const playfield = document.getElementById('bubblePlayfield');
+            const bubbles = playfield.querySelectorAll('div');
+            
+            bubbles.forEach(bubble => {
+                const bottomValue = parseFloat(bubble.style.bottom || 0);
+                const speed = parseFloat(bubble.dataset.speed || 1);
+                
+                // Move bubble up
+                bubble.style.bottom = `${bottomValue + speed}px`;
+                
+                // Remove if out of playfield boundary
+                if (bottomValue > playfield.offsetHeight + 100) {
+                    bubble.remove();
+                }
+            });
+        }
+
+        function popBubble(bubble) {
+            const colorName = bubble.dataset.colorName;
+            
+            // Pop physics simulation (create nice particle effect)
+            const rect = bubble.getBoundingClientRect();
+            createSplashParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, bubble.className);
+
+            bubble.remove();
+
+            if (colorName === targetBubbleColor.name) {
+                playSound('pop');
+                bubbleScore++;
+                document.getElementById('bubbleScore').innerText = bubbleScore;
+                
+                // Win threshold
+                if (bubbleScore >= 10) {
+                    setTimeout(() => {
+                        clearBubbleInterval();
+                        showCelebration("Bubble Popper Champ!", "Fantastic hand-eye coordination! You popped 10 colors perfectly!");
+                    }, 500);
+                } else if (bubbleScore % 3 === 0) {
+                    // Switch color target to keep kids active & listening
+                    selectNewTargetColor();
+                }
+            } else {
+                // Wrong Color Pop
+                playSound('fail');
+                speak(`That was a ${colorName} bubble. Watch closely for ${targetBubbleColor.name}!`);
+            }
+        }
+
+        function createSplashParticles(x, y, originalClass) {
+            const container = document.body;
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                const angle = (i * 45) * (Math.PI / 180);
+                const distance = 40;
+                
+                particle.className = `absolute rounded-full w-4 h-4 pointer-events-none z-50 ${originalClass.split(' ').find(c => c.startsWith('bg-'))}`;
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.transition = "all 0.4s ease-out";
+                
+                container.appendChild(particle);
+                
+                setTimeout(() => {
+                    const destX = x + Math.cos(angle) * distance;
+                    const destY = y + Math.sin(angle) * distance;
+                    particle.style.left = `${destX}px`;
+                    particle.style.top = `${destY}px`;
+                    particle.style.opacity = '0';
+                    particle.style.transform = 'scale(0.1)';
+                }, 10);
+                
+                setTimeout(() => particle.remove(), 400);
+            }
+        }
+
+        function clearBubbleInterval() {
+            bubbleGameActive = false;
+            if (bubbleSpawnTimer) clearInterval(bubbleSpawnTimer);
+            if (bubbleMovementTimer) clearInterval(bubbleMovementTimer);
+        }
+    </script>
+</body>
+</html>
